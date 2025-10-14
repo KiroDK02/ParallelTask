@@ -1,11 +1,12 @@
-﻿using Microsoft.Diagnostics.Runtime;
-using ParallelTask.ParallelUnionFind;
-using ParallelTask.SequentialUnionFind;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Diagnostics.Runtime;
+using ParallelTask.ParallelUnionFind;
+using ParallelTask.SequentialUnionFind;
+using Perfolizer.Mathematics.Randomization;
 
 namespace ParallelTask
 {
@@ -19,6 +20,7 @@ namespace ParallelTask
             for (int vertex = 0; vertex < adjList.Length; vertex++)
                 foreach (int adjVertex in adjList[vertex])
                     Edges.Add((vertex, adjVertex));
+            new Shuffler(128).Shuffle(Edges);
 
             _unionFindStrategy = typeStrategy switch
             {
